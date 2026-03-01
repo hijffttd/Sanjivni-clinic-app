@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>HealthCare Clinic</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- FontAwesome - Multiple CDN fallbacks -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary: #1565C0;
+  --primary-light: #1E88E5;
+  --primary-lighter: #42A5F5;
+  --primary-dark: #0D47A1;
+  --secondary: #00897B;
+  --secondary-light: #00ACC1;
+  --accent: #FF8F00;
+  --accent2: #E91E63;
+  --bg: #F0F4FF;
+  --bg2: #E8EEF8;
+  --card: #FFFFFF;
+  --card2: #F8FAFF;
+  --text: #1A2340;
+  --text2: #3A4560;
+  --muted: #7A8AAA;
+  --border: #DCE4F5;
+  --shadow-sm: 0 2px 8px rgba(21,101,192,0.08);
+  --shadow: 0 4px 20px rgba(21,101,192,0.12);
+  --shadow-lg: 0 8px 40px rgba(21,101,192,0.18);
+  --shadow-xl: 0 16px 60px rgba(21,101,192,0.25);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t: 0.3s;
+  --header-h: 64px;
+  --nav-h: 70px;
+}
+
+/* DARK MODE */
+body.dark {
+  --bg: #0A0F1E;
+  --bg2: #111827;
+  --card: #1A2235;
+  --card2: #212D42;
+  --text: #E8EDF8;
+  --text2: #B0BADA;
+  --muted: #6B7A99;
+  --border: #2A3555;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --shadow-xl: 0 16px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--t) var(--ease), color var(--t) var(--ease);
+}
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+a { text-decoration: none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary-lighter); border-radius: 4px; }
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  z-index: 200;
+  box-shadow: 0 2px 24px rgba(13,71,161,0.35);
+  transition: background var(--t);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary-lighter), var(--secondary-light));
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 16px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #fff;
+  overflow: hidden;
+  transition: transform var(--t) var(--spring);
+  flex-shrink: 0;
+}
+.brand-logo:active { transform: scale(0.9); }
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hbtn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  transition: all var(--t) var(--spring);
+  position: relative;
+  overflow: hidden;
+}
+.hbtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--t);
+  border-radius: 50%;
+}
+.hbtn:hover::before { background: rgba(255,255,255,0.15); }
+.hbtn:active { transform: scale(0.88); }
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 200;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+  transition: background var(--t), border-color var(--t);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color var(--t);
+  padding: 8px 4px 4px;
+  position: relative;
+  overflow: hidden;
+}
+.nav-item i {
+  font-size: 22px;
+  transition: transform var(--t) var(--spring), color var(--t);
+  display: block;
+}
+.nav-item.active { color: var(--primary); }
+.nav-item.active i { transform: translateY(-2px) scale(1.1); }
+.nav-item::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 3px;
+  background: var(--primary);
+  border-radius: 0 0 4px 4px;
+  transition: width var(--t) var(--spring);
+}
+.nav-item.active::after { width: 32px; }
+.nav-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(21,101,192,0.15);
+  transform: scale(0);
+  animation: ripple 0.5s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple { to { transform: scale(2.5); opacity: 0; } }
+
+/* ===== MAIN SCROLL AREA ===== */
+.scroll-area {
+  padding-top: var(--header-h);
+  padding-bottom: var(--nav-h);
+  min-height: 100vh;
+}
+
+/* ===== VIEWS ===== */
+.view { display: none; animation: viewIn 0.4s var(--ease) both; }
+.view.active { display: block; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 45%, var(--secondary) 100%);
+  padding: 36px 20px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255,255,255,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-logo-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.hero-logo-ring {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 3px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px; color: #fff;
+  margin: 0 auto;
+  overflow: hidden;
+  animation: heroLogo 0.6s var(--spring) both;
+  transition: transform var(--t) var(--spring);
+}
+.hero-logo-ring:hover { transform: scale(1.05) rotate(5deg); }
+.hero-logo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.hero-badge {
+  position: absolute;
+  bottom: 2px; right: -4px;
+  width: 24px; height: 24px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--primary-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #fff;
+}
+@keyframes heroLogo {
+  from { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.hero h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  animation: slideUp 0.5s var(--ease) 0.1s both;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.hero-tagline {
+  color: rgba(255,255,255,0.88);
+  font-size: 0.9rem;
+  font-weight: 400;
+  max-width: 320px;
+  margin: 0 auto 22px;
+  animation: slideUp 0.5s var(--ease) 0.15s both;
+}
+.stats-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  animation: slideUp 0.5s var(--ease) 0.2s both;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 50px;
+  padding: 8px 18px;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background var(--t), transform var(--t) var(--spring);
+}
+.stat-pill:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+.stat-pill i { font-size: 14px; opacity: 0.85; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CONTENT WRAPPER ===== */
+.content { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+
+/* ===== SECTION ===== */
+.section { margin: 24px 0; }
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-title .icon-badge {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff;
+  box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+  flex-shrink: 0;
+}
+.section-title .icon-badge.green {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  box-shadow: 0 4px 12px rgba(0,137,123,0.3);
+}
+.section-title .icon-badge.orange {
+  background: linear-gradient(135deg, var(--accent), #FFB300);
+  box-shadow: 0 4px 12px rgba(255,143,0,0.3);
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--t), transform var(--t) var(--spring), background var(--t), border-color var(--t);
+  overflow: hidden;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-pad { padding: 18px; }
+
+/* ===== DOCTOR CARD ===== */
+.doctor-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px;
+}
+.doc-avatar {
+  width: 82px; height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; color: #fff;
+  flex-shrink: 0;
+  border: 3px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.doc-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.doc-info { flex: 1; }
+.doc-name { font-size: 1.05rem; font-weight: 800; margin-bottom: 2px; }
+.doc-qual { color: var(--primary); font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+.doc-spec { color: var(--muted); font-size: 0.78rem; margin-bottom: 10px; }
+.doc-timing {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  color: var(--text2);
+  transition: background var(--t);
+}
+.doc-timing i { color: var(--secondary); }
+
+/* ===== SERVICES GRID ===== */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media(min-width: 480px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+@media(min-width: 640px) { .services-grid { grid-template-columns: repeat(5, 1fr); } }
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  text-align: center;
+  cursor: default;
+  transition: all var(--t) var(--spring);
+  box-shadow: var(--shadow-sm);
+}
+.service-card:hover {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.service-card:hover .svc-icon { background: rgba(255,255,255,0.2); color: #fff; }
+.service-card:hover .svc-name { color: #fff; }
+.svc-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(21,101,192,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--primary);
+  margin: 0 auto 8px;
+  transition: all var(--t);
+}
+.svc-name { font-size: 0.72rem; font-weight: 600; color: var(--text2); line-height: 1.3; transition: color var(--t); }
+
+/* ===== MEDICINES GRID ===== */
+.medicines-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media(min-width: 480px) { .medicines-grid { grid-template-columns: repeat(3, 1fr); } }
+@media(min-width: 720px) { .medicines-grid { grid-template-columns: repeat(4, 1fr); } }
+.med-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t) var(--spring);
+}
+.med-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.med-img-wrap {
+  height: 110px;
+  background: linear-gradient(135deg, rgba(21,101,192,0.06), rgba(0,137,123,0.06));
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.med-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.med-img-wrap .icon-placeholder { font-size: 44px; color: var(--primary-lighter); opacity: 0.6; }
+.med-body { padding: 12px; }
+.med-name { font-weight: 700; font-size: 0.82rem; margin-bottom: 3px; line-height: 1.3; }
+.med-price { color: var(--secondary); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; }
+.med-desc-en { font-size: 0.7rem; color: var(--muted); margin-bottom: 3px; line-height: 1.4; }
+.med-desc-hi { font-size: 0.7rem; color: var(--muted); font-style: italic; line-height: 1.4; }
+
+/* ===== APPOINTMENT FORM ===== */
+.appt-form { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fc {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.88rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--t), box-shadow var(--t), background var(--t);
+  width: 100%;
+}
+.fc:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(21,101,192,0.1);
+  background: var(--card);
+}
+.fc:hover:not(:focus) { border-color: var(--primary-lighter); }
+textarea.fc { resize: vertical; min-height: 80px; }
+select.fc { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231565C0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: none;
+  transition: all var(--t) var(--spring);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.15s;
+}
+.btn:hover::after { background: rgba(255,255,255,0.12); }
+.btn:active { transform: scale(0.95); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(21,101,192,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(21,101,192,0.45); }
+.btn-secondary {
+  background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0,137,123,0.3);
+}
+.btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(0,137,123,0.4); }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-danger { background: linear-gradient(135deg, #E53E3E, #FF6B6B); color: #fff; box-shadow: 0 4px 16px rgba(229,62,62,0.3); }
+.btn-ghost { background: var(--bg2); border: 1px solid var(--border); color: var(--text); }
+.btn-ghost:hover { background: var(--border); }
+.btn-sm { padding: 8px 16px; font-size: 0.78rem; }
+.btn-xs { padding: 5px 12px; font-size: 0.72rem; }
+.btn-full { width: 100%; }
+.btn i { font-size: 15px; }
+
+/* ===== CONTACT ===== */
+.contact-list { display: flex; flex-direction: column; gap: 10px; }
+.contact-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--t), transform var(--t) var(--spring), background var(--t);
+}
+.contact-item:hover { box-shadow: var(--shadow); transform: translateX(4px); }
+.ci-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ci-icon.blue { background: rgba(21,101,192,0.1); color: var(--primary); }
+.ci-icon.green { background: rgba(0,137,123,0.1); color: var(--secondary); }
+.ci-icon.orange { background: rgba(255,143,0,0.1); color: var(--accent); }
+.ci-icon.pink { background: rgba(233,30,99,0.1); color: var(--accent2); }
+.ci-label { font-size: 0.7rem; color: var(--muted); font-weight: 500; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+.ci-value { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.ci-actions { margin-left: auto; display: flex; gap: 6px; flex-shrink: 0; }
+
+/* ===== MODAL ===== */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,10,30,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.28s var(--ease);
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border);
+  transform: translateY(32px) scale(0.96);
+  transition: transform 0.32s var(--spring), background var(--t), border-color var(--t);
+}
+.overlay.show .modal { transform: translateY(0) scale(1); }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modal-title { font-size: 1.05rem; font-weight: 800; }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all var(--t);
+}
+.modal-close:hover { background: var(--border); color: var(--text); transform: rotate(90deg); }
+
+/* ===== WELCOME MODAL ===== */
+.welcome-hero {
+  text-align: center;
+  padding: 16px 0 24px;
+}
+.welcome-emoji {
+  font-size: 64px;
+  margin-bottom: 12px;
+  display: block;
+  animation: bounceIn 0.7s var(--spring) both;
+}
+@keyframes bounceIn {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60% { transform: scale(1.1) rotate(5deg); }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.welcome-title { font-size: 1.35rem; font-weight: 900; margin-bottom: 6px; }
+.welcome-sub { color: var(--muted); font-size: 0.85rem; }
+.form-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+
+/* ===== ADMIN PANEL ===== */
+.admin-wrap { max-width: 960px; margin: 0 auto; padding: 0 14px; }
+.admin-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0 16px;
+}
+.admin-title { font-size: 1.1rem; font-weight: 800; }
+.admin-tabs {
+  display: flex; gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  margin-bottom: 18px;
+  scrollbar-width: none;
+}
+.admin-tabs::-webkit-scrollbar { display: none; }
+.atab-btn {
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+  transition: all var(--t) var(--spring);
+}
+.atab-btn:hover { border-color: var(--primary-lighter); color: var(--primary); }
+.atab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(21,101,192,0.3);
+}
+.atab { display: none; }
+.atab.active { display: block; animation: viewIn 0.3s var(--ease) both; }
+
+/* ===== ADMIN LIST ===== */
+.alist { display: flex; flex-direction: column; gap: 8px; }
+.alist-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: background var(--t);
+}
+.alist-item:hover { background: var(--card); box-shadow: var(--shadow-sm); }
+.alist-item .item-icon { width: 20px; text-align: center; color: var(--primary); font-size: 15px; }
+.alist-item .item-name { flex: 1; font-size: 0.85rem; font-weight: 500; }
+.alist-item .item-badge {
+  background: rgba(0,137,123,0.1);
+  color: var(--secondary);
+  border-radius: 50px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ===== APPOINTMENTS ===== */
+.appt-list { display: flex; flex-direction: column; gap: 10px; }
+.appt-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border-left: 4px solid var(--primary);
+  transition: all var(--t) var(--spring);
+}
+.appt-card:hover { box-shadow: var(--shadow); transform: translateX(3px); }
+.appt-name { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.appt-meta { font-size: 0.76rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+.appt-meta span { display: flex; align-items: center; gap: 4px; }
+.appt-meta i { color: var(--primary); }
+.appt-problem { font-size: 0.78rem; color: var(--text2); margin-bottom: 8px; padding: 8px; background: var(--bg2); border-radius: 8px; }
+.appt-footer { display: flex; align-items: center; justify-content: space-between; }
+
+/* ===== SETTINGS ===== */
+.setting-group { margin-bottom: 22px; }
+.setting-group-title {
+  font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 0.88rem; font-weight: 500; }
+.setting-desc { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+/* ===== TOGGLE SWITCH ===== */
+.toggle-sw { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+.toggle-sw input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0;
+  background: var(--border);
+  border-radius: 26px;
+  cursor: pointer;
+  transition: background var(--t);
+}
+.toggle-track::before {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--t) var(--spring), box-shadow var(--t);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.toggle-sw input:checked + .toggle-track { background: var(--primary); }
+.toggle-sw input:checked + .toggle-track::before { transform: translateX(22px); box-shadow: 0 2px 8px rgba(21,101,192,0.4); }
+
+/* ===== BADGE ===== */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 700;
+}
+.badge-blue { background: rgba(21,101,192,0.1); color: var(--primary); }
+.badge-green { background: rgba(0,137,123,0.1); color: var(--secondary); }
+.badge-orange { background: rgba(255,143,0,0.1); color: var(--accent); }
+
+/* ===== DIVIDER ===== */
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ===== EMPTY STATE ===== */
+.empty {
+  text-align: center; padding: 36px 20px;
+  color: var(--muted);
+}
+.empty i { font-size: 40px; opacity: 0.35; margin-bottom: 10px; display: block; }
+.empty p { font-size: 0.85rem; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 11px 22px;
+  border-radius: 50px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  z-index: 9000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s var(--spring);
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: linear-gradient(135deg, var(--secondary), var(--secondary-light)); color: #fff; }
+.toast.error { background: linear-gradient(135deg, #E53E3E, #FF6B6B); color: #fff; }
+.toast.info { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+
+/* ===== LOADER ===== */
+.loader { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== STAGGER ANIMATIONS ===== */
+.stagger > * {
+  animation: slideUp 0.4s var(--ease) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.3s; }
+
+/* ===== PULSE ANIMATION ===== */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(21,101,192,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(21,101,192,0); }
+}
+.pulse { animation: pulse 2s infinite; }
+
+/* ===== FLOATING LABEL EFFECT ===== */
+.input-wrap { position: relative; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 380px) {
+  .form-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo" id="hdrLogo">
+        <i class="fa-solid fa-hospital-user"></i>
+      </div>
+      <span class="brand-name" id="hdrName">HealthCare Clinic</span>
+    </div>
+    <div class="header-actions">
+      <button class="hbtn" id="darkBtn" onclick="toggleDark()" title="Toggle Theme">
+        <i class="fa-solid fa-moon" id="darkIcon"></i>
+      </button>
+      <button class="hbtn" onclick="openAdminLogin()" title="Admin Panel">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-tab="home" onclick="switchTab('home', this)">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-tab="medicines" onclick="switchTab('medicines', this)">
+    <i class="fa-solid fa-pills"></i>
+    <span>Medicines</span>
+  </button>
+  <button class="nav-item" data-tab="appointment" onclick="switchTab('appointment', this)">
+    <i class="fa-solid fa-calendar-plus"></i>
+    <span>Book</span>
+  </button>
+  <button class="nav-item" data-tab="contact" onclick="switchTab('contact', this)">
+    <i class="fa-solid fa-phone-flip"></i>
+    <span>Contact</span>
+  </button>
+</nav>
+
+<!-- ===== WELCOME MODAL ===== -->
+<div class="overlay" id="welcomeOverlay">
+  <div class="modal" style="max-width:380px;">
+    <div class="welcome-hero">
+      <span class="welcome-emoji">🏥</span>
+      <div class="welcome-title">Welcome!</div>
+      <div class="welcome-sub">Please enter your details to continue</div>
+    </div>
+    <div class="form-stack">
+      <div class="fg">
+        <label>Your Full Name</label>
+        <input class="fc" id="wName" type="text" placeholder="Enter your full name" autocomplete="name">
+      </div>
+      <div class="fg">
+        <label>Mobile Number</label>
+        <input class="fc" id="wPhone" type="tel" placeholder="Enter mobile number" maxlength="15" autocomplete="tel" onkeydown="if(event.key==='Enter')saveUser()">
+      </div>
+      <button class="btn btn-primary btn-full pulse" onclick="saveUser()">
+        <i class="fa-solid fa-arrow-right"></i> Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN MODAL ===== -->
+<div class="overlay" id="adminLoginOverlay">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="fa-solid fa-lock" style="color:var(--primary);margin-right:8px;"></i>Admin Access
+      </div>
+      <button class="modal-close" onclick="closeOverlay('adminLoginOverlay')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="fg" style="margin-bottom:16px;">
+      <label>Admin Code</label>
+      <input class="fc" id="adminCodeInput" type="password" placeholder="Enter your admin code" onkeydown="if(event.key==='Enter')verifyAdmin()">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="verifyAdmin()">
+      <i class="fa-solid fa-unlock"></i> Access Admin Panel
+    </button>
+  </div>
+</div>
+
+<!-- ===== APPOINTMENT CONFIRM MODAL ===== -->
+<div class="overlay" id="apptConfirmOverlay">
+  <div class="modal" style="max-width:360px;text-align:center;">
+    <div style="font-size:60px;margin-bottom:12px;animation:bounceIn 0.6s var(--spring) both;">✅</div>
+    <div style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">Appointment Booked!</div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px;line-height:1.5;">
+      Your appointment request has been received successfully.<br>We will contact you shortly to confirm.
+    </p>
+    <button class="btn btn-primary" onclick="closeOverlay('apptConfirmOverlay')">
+      <i class="fa-solid fa-check"></i> Great, Done!
+    </button>
+  </div>
+</div>
+
+<!-- ===== ADD SERVICE MODAL ===== -->
+<div class="overlay" id="addServiceOverlay">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-head">
+      <div class="modal-title">Add New Service</div>
+      <button class="modal-close" onclick="closeOverlay('addServiceOverlay')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="form-stack">
+      <div class="fg">
+        <label>Service Name</label>
+        <input class="fc" id="svcName" placeholder="e.g. Blood Test">
+      </div>
+      <div class="fg">
+        <label>Icon Class (FontAwesome)</label>
+        <input class="fc" id="svcIcon" placeholder="e.g. fa-heartbeat">
+        <small style="color:var(--muted);font-size:0.7rem;margin-top:3px;">Browse: fontawesome.com/icons</small>
+      </div>
+      <button class="btn btn-secondary btn-full" onclick="addService()">
+        <i class="fa-solid fa-plus"></i> Add Service
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD MEDICINE MODAL ===== -->
+<div class="overlay" id="addMedOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Add New Medicine</div>
+      <button class="modal-close" onclick="closeOverlay('addMedOverlay')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="form-stack">
+      <div class="form-row">
+        <div class="fg">
+          <label>Medicine Name</label>
+          <input class="fc" id="mName" placeholder="e.g. Paracetamol 500mg">
+        </div>
+        <div class="fg">
+          <label>Price (₹)</label>
+          <input class="fc" id="mPrice" type="number" placeholder="50">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Description (English)</label>
+        <textarea class="fc" id="mDescEn" rows="2" placeholder="Brief description in English..."></textarea>
+      </div>
+      <div class="fg">
+        <label>विवरण (Hindi)</label>
+        <textarea class="fc" id="mDescHi" rows="2" placeholder="हिंदी में विवरण..."></textarea>
+      </div>
+      <div class="fg">
+        <label>Image URL (optional)</label>
+        <input class="fc" id="mImg" placeholder="https://...">
+      </div>
+      <button class="btn btn-secondary btn-full" onclick="addMedicine()">
+        <i class="fa-solid fa-plus"></i> Add Medicine
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="mainApp" style="display:none;">
+<div class="scroll-area">
+
+  <!-- ===== HOME VIEW ===== -->
+  <div id="view-home" class="view active">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-ring" id="heroLogoRing">
+          <i class="fa-solid fa-hospital-user"></i>
+        </div>
+        <div class="hero-badge"><i class="fa-solid fa-check"></i></div>
+      </div>
+      <h1 id="heroName">HealthCare Clinic</h1>
+      <p class="hero-tagline" id="heroTagline">Your Health, Our Priority</p>
+      <div class="stats-row">
+        <div class="stat-pill">
+          <i class="fa-solid fa-pills"></i>
+          <span id="statMeds">0</span> Medicines
+        </div>
+        <div class="stat-pill">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span id="statAppts">0</span> Appointments
+        </div>
+      </div>
+    </div>
+
+    <div class="content" style="padding-top: 8px;">
+
+      <!-- DOCTOR -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="icon-badge"><i class="fa-solid fa-user-doctor"></i></div>
+            Our Doctor
+          </div>
+        </div>
+        <div class="card">
+          <div class="doctor-card">
+            <div class="doc-avatar" id="docAvatar">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div class="doc-info">
+              <div class="doc-name" id="docName">Dr. Priya Sharma</div>
+              <div class="doc-qual" id="docQual">MBBS, MD (General Medicine)</div>
+              <div class="doc-spec" id="docSpec">General Physician & Family Doctor</div>
+              <div class="doc-timing">
+                <i class="fa-solid fa-clock"></i>
+                <span id="docTiming">Mon–Sat: 9:00 AM – 7:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="icon-badge green"><i class="fa-solid fa-stethoscope"></i></div>
+            Our Services
+          </div>
+        </div>
+        <div class="services-grid stagger" id="servicesGrid"></div>
+      </div>
+
+      <!-- FEATURED MEDICINES -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="icon-badge orange"><i class="fa-solid fa-pills"></i></div>
+            Featured Medicines
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="switchTab('medicines', document.querySelector('[data-tab=medicines]'))">
+            View All <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="medicines-grid stagger" id="featuredMedsGrid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== MEDICINES VIEW ===== -->
+  <div id="view-medicines" class="view">
+    <div class="content">
+      <div class="section">
+        <div class="section-header" style="padding-top:16px;">
+          <div class="section-title">
+            <div class="icon-badge orange"><i class="fa-solid fa-pills"></i></div>
+            All Medicines
+          </div>
+          <span class="badge badge-orange" id="medCount">0 items</span>
+        </div>
+        <div class="medicines-grid stagger" id="allMedsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APPOINTMENT VIEW ===== -->
+  <div id="view-appointment" class="view">
+    <div class="content">
+      <div class="section" style="padding-top:16px;">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="icon-badge"><i class="fa-solid fa-calendar-plus"></i></div>
+            Book Appointment
+          </div>
+        </div>
+        <div class="card">
+          <form class="appt-form" id="apptForm" onsubmit="bookAppointment(event)">
+            <div class="form-row">
+              <div class="fg">
+                <label>Full Name</label>
+                <input class="fc" id="apptName" required placeholder="Patient name">
+              </div>
+              <div class="fg">
+                <label>Age</label>
+                <input class="fc" id="apptAge" type="number" required placeholder="Years" min="1" max="120">
+              </div>
+            </div>
+            <div class="fg">
+              <label>Gender</label>
+              <select class="fc" id="apptGender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Problem / Symptoms</label>
+              <textarea class="fc" id="apptProblem" rows="3" required placeholder="Describe your symptoms or problem in detail..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label>Preferred Date</label>
+                <input class="fc" id="apptDate" type="date" required>
+              </div>
+              <div class="fg">
+                <label>Preferred Time</label>
+                <input class="fc" id="apptTime" type="time" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top:4px;">
+              <i class="fa-solid fa-circle-check"></i> Confirm Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTACT VIEW ===== -->
+  <div id="view-contact" class="view">
+    <div class="content">
+      <div class="section" style="padding-top:16px;">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="icon-badge green"><i class="fa-solid fa-location-dot"></i></div>
+            Contact & Location
+          </div>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="ci-icon blue"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="ci-label">Phone Number</div>
+              <div class="ci-value" id="ctPhone">+91 9876543210</div>
+            </div>
+            <div class="ci-actions">
+              <a id="callLink" href="tel:+919876543210" class="btn btn-sm btn-primary"><i class="fa-solid fa-phone"></i></a>
+              <a id="waLink" href="https://wa.me/919876543210" target="_blank" class="btn btn-sm btn-secondary"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon pink"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="ci-label">Email Address</div>
+              <div class="ci-value" id="ctEmail">clinic@example.com</div>
+            </div>
+            <div class="ci-actions">
+              <a id="emailLink" href="mailto:clinic@example.com" class="btn btn-sm btn-outline"><i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon orange"><i class="fa-solid fa-location-dot"></i></div>
+            <div style="flex:1;">
+              <div class="ci-label">Clinic Address</div>
+              <div class="ci-value" id="ctAddress">123 Health Street, City - 400001</div>
+            </div>
+            <div class="ci-actions">
+              <a id="mapLink" href="#" target="_blank" class="btn btn-sm btn-outline">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN VIEW ===== -->
+  <div id="view-admin" class="view">
+    <div class="admin-wrap">
+      <div class="admin-top">
+        <div class="admin-title"><i class="fa-solid fa-shield-halved" style="color:var(--primary);margin-right:8px;"></i>Admin Panel</div>
+        <button class="btn btn-ghost btn-sm" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="atab-btn active" onclick="switchAdminTab('clinic', this)">🏥 Clinic</button>
+        <button class="atab-btn" onclick="switchAdminTab('doctor', this)">👨‍⚕️ Doctor</button>
+        <button class="atab-btn" onclick="switchAdminTab('services', this)">⚕️ Services</button>
+        <button class="atab-btn" onclick="switchAdminTab('medicines', this)">💊 Medicines</button>
+        <button class="atab-btn" onclick="switchAdminTab('appointments', this)">📅 Bookings</button>
+        <button class="atab-btn" onclick="switchAdminTab('settings', this)">⚙️ Settings</button>
+      </div>
+
+      <!-- CLINIC TAB -->
+      <div id="atab-clinic" class="atab active">
+        <div class="card card-pad">
+          <div class="form-stack">
+            <div class="fg"><label>Clinic Name</label><input class="fc" id="aClinicName" placeholder="Clinic Name"></div>
+            <div class="fg"><label>Tagline</label><input class="fc" id="aTagline" placeholder="Your tagline here"></div>
+            <div class="fg"><label>Logo URL</label><input class="fc" id="aLogoUrl" placeholder="https://... (image URL)"></div>
+            <div class="fg"><label>Phone Number</label><input class="fc" id="aPhone" placeholder="+91 XXXXXXXXXX"></div>
+            <div class="fg"><label>WhatsApp (digits only)</label><input class="fc" id="aWhatsapp" placeholder="91XXXXXXXXXX"></div>
+            <div class="fg"><label>Email Address</label><input class="fc" id="aEmail" type="email" placeholder="clinic@example.com"></div>
+            <div class="fg"><label>Full Address</label><textarea class="fc" id="aAddress" rows="2" placeholder="Full clinic address"></textarea></div>
+            <div class="fg"><label>Google Maps URL</label><input class="fc" id="aMapUrl" placeholder="https://maps.google.com/..."></div>
+            <button class="btn btn-primary btn-full" onclick="saveClinicInfo()"><i class="fa-solid fa-floppy-disk"></i> Save Clinic Info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR TAB -->
+      <div id="atab-doctor" class="atab">
+        <div class="card card-pad">
+          <div class="form-stack">
+            <div class="fg"><label>Doctor Full Name</label><input class="fc" id="aDocName" placeholder="Dr. Full Name"></div>
+            <div class="fg"><label>Qualification</label><input class="fc" id="aDocQual" placeholder="MBBS, MD, etc."></div>
+            <div class="fg"><label>Specialization</label><input class="fc" id="aDocSpec" placeholder="General Physician, etc."></div>
+            <div class="fg"><label>Clinic Timing</label><input class="fc" id="aDocTiming" placeholder="Mon–Sat: 9AM – 6PM"></div>
+            <div class="fg"><label>Doctor Photo URL</label><input class="fc" id="aDocPhoto" placeholder="https://... (photo URL)"></div>
+            <button class="btn btn-primary btn-full" onclick="saveDoctor()"><i class="fa-solid fa-floppy-disk"></i> Save Doctor Info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TAB -->
+      <div id="atab-services" class="atab">
+        <div class="card card-pad">
+          <button class="btn btn-secondary btn-sm" style="margin-bottom:14px;" onclick="openOverlay('addServiceOverlay')">
+            <i class="fa-solid fa-plus"></i> Add New Service
+          </button>
+          <div class="alist" id="adminSvcList"></div>
+        </div>
+      </div>
+
+      <!-- MEDICINES TAB -->
+      <div id="atab-medicines" class="atab">
+        <div class="card card-pad">
+          <button class="btn btn-secondary btn-sm" style="margin-bottom:14px;" onclick="openOverlay('addMedOverlay')">
+            <i class="fa-solid fa-plus"></i> Add New Medicine
+          </button>
+          <div class="alist" id="adminMedList"></div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS TAB -->
+      <div id="atab-appointments" class="atab">
+        <div class="card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span style="font-weight:700;font-size:0.9rem;">All Bookings</span>
+            <span class="badge badge-blue" id="apptBadge">0 total</span>
+          </div>
+          <div class="appt-list" id="adminApptList"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="atab-settings" class="atab">
+
+        <!-- THEME SETTINGS -->
+        <div class="card card-pad" style="margin-bottom:12px;">
+          <div class="setting-group">
+            <div class="setting-group-title">Display</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Dark Mode</div>
+                <div class="setting-desc">Switch to dark theme</div>
+              </div>
+              <label class="toggle-sw">
+                <input type="checkbox" id="darkToggle" onchange="toggleDarkFromSettings(this)">
+                <div class="toggle-track"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="card card-pad" style="margin-bottom:12px;">
+          <div class="setting-group">
+            <div class="setting-group-title">Security</div>
+            <div class="form-stack">
+              <div class="fg"><label>New Admin Code</label><input class="fc" id="newCode" type="password" placeholder="New code (min 6 chars)"></div>
+              <div class="fg"><label>Confirm New Code</label><input class="fc" id="confCode" type="password" placeholder="Confirm code"></div>
+              <button class="btn btn-primary btn-sm" onclick="changeCode()"><i class="fa-solid fa-key"></i> Update Admin Code</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACKUP -->
+        <div class="card card-pad" style="margin-bottom:12px;">
+          <div class="setting-group">
+            <div class="setting-group-title">Data Backup</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="exportData()"><i class="fa-solid fa-download"></i> Export JSON</button>
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                <i class="fa-solid fa-upload"></i> Import JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importData(event)">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- DANGER ZONE -->
+        <div class="card card-pad" style="border:1.5px solid rgba(229,62,62,0.3);">
+          <div class="setting-group">
+            <div class="setting-group-title" style="color:#E53E3E;">Danger Zone</div>
+            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">This will permanently delete all clinic data, medicines, appointments and reset everything.</p>
+            <button class="btn btn-danger btn-sm" onclick="resetAll()"><i class="fa-solid fa-triangle-exclamation"></i> Reset All App Data</button>
+          </div>
+        </div>
+
+      </div><!-- end settings tab -->
+    </div>
+  </div>
+
+</div><!-- scroll-area -->
+</div><!-- mainApp -->
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== INLINE SVG ICONS FALLBACK SCRIPT ===== -->
+<script>
+// ============================================================
+// FALLBACK: If FontAwesome CDN fails, use Unicode emoji icons
+// ============================================================
+function checkIconsLoaded() {
+  const testEl = document.createElement('i');
+  testEl.className = 'fa-solid fa-house';
+  testEl.style.visibility = 'hidden';
+  testEl.style.position = 'absolute';
+  document.body.appendChild(testEl);
+  const computed = window.getComputedStyle(testEl, ':before');
+  const content = computed.getPropertyValue('content');
+  document.body.removeChild(testEl);
+  return content && content !== 'none' && content !== '';
+}
+
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    if (!checkIconsLoaded()) {
+      loadFallbackIcons();
+    }
+  }, 800);
+});
+
+function loadFallbackIcons() {
+  // Try backup CDN
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://use.fontawesome.com/releases/v6.5.1/css/all.css';
+  link.crossOrigin = 'anonymous';
+  document.head.appendChild(link);
+  showToast('Loading icons...', 'info');
+}
+
+// ============================================================
+// DATA LAYER
+// ============================================================
+const DEFAULTS = {
+  clinicName: 'HealthCare Clinic',
+  tagline: 'Your Health, Our Priority ✨',
+  logoUrl: '',
+  phone: '+91 9876543210',
+  whatsapp: '919876543210',
+  email: 'clinic@healthcare.com',
+  address: '123 Health Street, Medical Colony\nCity - 400001',
+  mapUrl: 'https://maps.google.com',
+  doctor: {
+    name: 'Dr. Priya Sharma',
+    qual: 'MBBS, MD (General Medicine)',
+    spec: 'General Physician & Family Doctor',
+    timing: 'Mon–Sat: 9:00 AM – 7:00 PM',
+    photo: ''
+  },
+  services: [
+    { name: 'General Checkup', icon: 'fa-stethoscope' },
+    { name: 'Blood Tests', icon: 'fa-droplet' },
+    { name: 'ECG', icon: 'fa-heart-pulse' },
+    { name: 'Child Care', icon: 'fa-baby' },
+    { name: 'Vaccination', icon: 'fa-syringe' },
+    { name: 'X-Ray', icon: 'fa-radiation' },
+    { name: 'Dental Care', icon: 'fa-tooth' },
+    { name: 'Eye Care', icon: 'fa-eye' },
+  ],
+  medicines: [
+    { name: 'Paracetamol 500mg', price: '25', descEn: 'Pain reliever and fever reducer for adults.', descHi: 'दर्द निवारक और बुखार कम करने की दवा।', img: '' },
+    { name: 'Azithromycin 500mg', price: '85', descEn: 'Antibiotic for bacterial infections.', descHi: 'बैक्टीरियल संक्रमण के लिए एंटीबायोटिक।', img: '' },
+    { name: 'ORS Sachet', price: '10', descEn: 'Oral rehydration salts for dehydration.', descHi: 'पानी की कमी (डिहाइड्रेशन) के लिए।', img: '' },
+    { name: 'Amoxicillin 250mg', price: '45', descEn: 'Broad-spectrum antibiotic tablet.', descHi: 'व्यापक उपयोग की एंटीबायोटिक गोली।', img: '' },
+  ],
+  adminCode: '12345678'
+};
+
+function loadData() {
+  try {
+    const s = localStorage.getItem('clinicData_v2');
+    return s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULTS));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULTS));
+  }
+}
+
+function saveData(d) {
+  localStorage.setItem('clinicData_v2', JSON.stringify(d));
+}
+
+function loadAppts() {
+  try { return JSON.parse(localStorage.getItem('clinicAppts') || '[]'); } catch { return []; }
+}
+
+function saveAppts(a) {
+  localStorage.setItem('clinicAppts', JSON.stringify(a));
+}
+
+function loadUser() {
+  try { return JSON.parse(localStorage.getItem('clinicUser') || 'null'); } catch { return null; }
+}
+
+let APP = loadData();
+let isAdmin = false;
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+  // Apply dark mode
+  if (localStorage.getItem('darkMode') === '1') {
+    document.body.classList.add('dark');
+    document.getElementById('darkIcon').className = 'fa-solid fa-sun';
+    const dToggle = document.getElementById('darkToggle');
+    if (dToggle) dToggle.checked = true;
+  }
+
+  const user = loadUser();
+  if (user) {
+    document.getElementById('mainApp').style.display = 'block';
+    renderAll();
+  } else {
+    openOverlay('welcomeOverlay');
+  }
+
+  // Set default date
+  const today = new Date().toISOString().split('T')[0];
+  const dateField = document.getElementById('apptDate');
+  if (dateField) dateField.value = today;
+
+  // Prefill appointment name from user
+  if (user && document.getElementById('apptName')) {
+    document.getElementById('apptName').value = user.name || '';
+  }
+});
+
+// ============================================================
+// USER
+// ============================================================
+function saveUser() {
+  const name = document.getElementById('wName').value.trim();
+  const phone = document.getElementById('wPhone').value.trim();
+  if (!name) { showToast('Please enter your name', 'error'); document.getElementById('wName').focus(); return; }
+  if (!phone || phone.length < 8) { showToast('Enter a valid mobile number', 'error'); document.getElementById('wPhone').focus(); return; }
+  localStorage.setItem('clinicUser', JSON.stringify({ name, phone }));
+  closeOverlay('welcomeOverlay');
+  document.getElementById('mainApp').style.display = 'block';
+  setTimeout(renderAll, 100);
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderAll() {
+  APP = loadData();
+  renderHeader();
+  renderHero();
+  renderDoctor();
+  renderServices();
+  renderMedicines();
+  renderContact();
+  updateStats();
+}
+
+function renderHeader() {
+  document.getElementById('hdrName').textContent = APP.clinicName;
+  const logo = document.getElementById('hdrLogo');
+  if (APP.logoUrl) {
+    logo.innerHTML = `<img src="${esc(APP.logoUrl)}" alt="logo" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-hospital-user\\'></i>'">`;
+  } else {
+    logo.innerHTML = '<i class="fa-solid fa-hospital-user"></i>';
+  }
+}
+
+function renderHero() {
+  document.getElementById('heroName').textContent = APP.clinicName;
+  document.getElementById('heroTagline').textContent = APP.tagline;
+  const ring = document.getElementById('heroLogoRing');
+  if (APP.logoUrl) {
+    ring.innerHTML = `<img src="${esc(APP.logoUrl)}" alt="logo" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-hospital-user\\'></i>'">`;
+  } else {
+    ring.innerHTML = '<i class="fa-solid fa-hospital-user"></i>';
+  }
+}
+
+function renderDoctor() {
+  const d = APP.doctor;
+  document.getElementById('docName').textContent = d.name;
+  document.getElementById('docQual').textContent = d.qual;
+  document.getElementById('docSpec').textContent = d.spec;
+  document.getElementById('docTiming').textContent = d.timing;
+  const av = document.getElementById('docAvatar');
+  if (d.photo) {
+    av.innerHTML = `<img src="${esc(d.photo)}" alt="doctor" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-user-doctor\\'></i>'">`;
+  } else {
+    av.innerHTML = '<i class="fa-solid fa-user-doctor"></i>';
+  }
+}
+
+function renderServices() {
+  const grid = document.getElementById('servicesGrid');
+  if (!APP.services || APP.services.length === 0) {
+    grid.innerHTML = '<div class="empty"><i class="fa-solid fa-list"></i><p>No services added yet</p></div>';
+    return;
+  }
+  grid.innerHTML = APP.services.map(s => `
+    <div class="service-card">
+      <div class="svc-icon"><i class="fa-solid ${esc(s.icon)}"></i></div>
+      <div class="svc-name">${esc(s.name)}</div>
+    </div>
+  `).join('');
+}
+
+function medCardHTML(m) {
+  const imgHTML = m.img
+    ? `<div class="med-img-wrap"><img src="${esc(m.img)}" alt="${esc(m.name)}" onerror="this.parentElement.innerHTML='<div class=\\'med-img-wrap\\'><i class=\\'fa-solid fa-pills icon-placeholder\\'></i></div>'"></div>`
+    : `<div class="med-img-wrap"><i class="fa-solid fa-pills icon-placeholder"></i></div>`;
+  return `
+    <div class="med-card">
+      ${imgHTML}
+      <div class="med-body">
+        <div class="med-name">${esc(m.name)}</div>
+        <div class="med-price">₹${esc(String(m.price))}</div>
+        ${m.descEn ? `<div class="med-desc-en">${esc(m.descEn)}</div>` : ''}
+        ${m.descHi ? `<div class="med-desc-hi">${esc(m.descHi)}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderMedicines() {
+  const meds = APP.medicines || [];
+  const featGrid = document.getElementById('featuredMedsGrid');
+  const allGrid = document.getElementById('allMedsGrid');
+  const count = document.getElementById('medCount');
+  if (count) count.textContent = meds.length + ' items';
+  if (featGrid) {
+    featGrid.innerHTML = meds.length
+      ? meds.slice(0, 4).map(medCardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-pills"></i><p>No medicines added yet</p></div>';
+  }
+  if (allGrid) {
+    allGrid.innerHTML = meds.length
+      ? meds.map(medCardHTML).join('')
+      : '<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-pills"></i><p>No medicines added yet</p></div>';
+  }
+}
+
+function renderContact() {
+  const ct = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  ct('ctPhone', APP.phone);
+  ct('ctEmail', APP.email);
+  ct('ctAddress', APP.address);
+  const setHref = (id, val) => { const el = document.getElementById(id); if (el) el.href = val; };
+  setHref('callLink', 'tel:' + (APP.phone || '').replace(/\s+/g, ''));
+  setHref('waLink', 'https://wa.me/' + (APP.whatsapp || ''));
+  setHref('emailLink', 'mailto:' + (APP.email || ''));
+  setHref('mapLink', APP.mapUrl || '#');
+}
+
+function updateStats() {
+  const meds = (APP.medicines || []).length;
+  const appts = loadAppts().length;
+  const sm = document.getElementById('statMeds'); if (sm) sm.textContent = meds;
+  const sa = document.getElementById('statAppts'); if (sa) sa.textContent = appts;
+}
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+function switchTab(tab, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const view = document.getElementById('view-' + tab);
+  if (view) view.classList.add('active');
+  if (btn) btn.classList.add('active');
+  // Ripple effect
+  if (btn) {
+    const r = document.createElement('div');
+    r.className = 'nav-ripple';
+    r.style.cssText = 'width:60px;height:60px;top:50%;left:50%;margin:-30px 0 0 -30px;';
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 500);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// APPOINTMENT
+// ============================================================
+function bookAppointment(e) {
+  e.preventDefault();
+  const user = loadUser();
+  const appt = {
+    id: Date.now(),
+    name: document.getElementById('apptName').value.trim(),
+    age: document.getElementById('apptAge').value,
+    gender: document.getElementById('apptGender').value,
+    problem: document.getElementById('apptProblem').value.trim(),
+    date: document.getElementById('apptDate').value,
+    time: document.getElementById('apptTime').value,
+    phone: user ? user.phone : '',
+    bookedAt: new Date().toISOString()
+  };
+  const list = loadAppts();
+  list.push(appt);
+  saveAppts(list);
+  document.getElementById('apptForm').reset();
+  document.getElementById('apptDate').value = new Date().toISOString().split('T')[0];
+  if (user) document.getElementById('apptName').value = user.name || '';
+  openOverlay('apptConfirmOverlay');
+  updateStats();
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function openAdminLogin() {
+  const input = document.getElementById('adminCodeInput');
+  if (input) input.value = '';
+  openOverlay('adminLoginOverlay');
+  setTimeout(() => { if (input) input.focus(); }, 300);
+}
+
+function verifyAdmin() {
+  APP = loadData();
+  const entered = document.getElementById('adminCodeInput').value;
+  if (entered === APP.adminCode) {
+    closeOverlay('adminLoginOverlay');
+    isAdmin = true;
+    addAdminTab();
+    switchTab('admin', document.getElementById('adminNavBtn'));
+    loadAdminPanel();
+    showToast('Admin access granted ✓', 'success');
+  } else {
+    showToast('Wrong admin code! Try again.', 'error');
+    document.getElementById('adminCodeInput').select();
+  }
+}
+
+function addAdminTab() {
+  if (document.getElementById('adminNavBtn')) return;
+  const nav = document.getElementById('bottomNav');
+  const btn = document.createElement('button');
+  btn.className = 'nav-item';
+  btn.id = 'adminNavBtn';
+  btn.dataset.tab = 'admin';
+  btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin</span>';
+  btn.onclick = function() { switchTab('admin', this); loadAdminPanel(); };
+  nav.appendChild(btn);
+}
+
+function adminLogout() {
+  isAdmin = false;
+  const btn = document.getElementById('adminNavBtn');
+  if (btn) btn.remove();
+  switchTab('home', document.querySelector('[data-tab="home"]'));
+  document.querySelector('[data-tab="home"]').classList.add('active');
+  showToast('Logged out successfully');
+}
+
+function loadAdminPanel() {
+  APP = loadData();
+  // Clinic info
+  const fields = {
+    'aClinicName': APP.clinicName,
+    'aTagline': APP.tagline,
+    'aLogoUrl': APP.logoUrl || '',
+    'aPhone': APP.phone,
+    'aWhatsapp': APP.whatsapp,
+    'aEmail': APP.email,
+    'aAddress': APP.address,
+    'aMapUrl': APP.mapUrl,
+    'aDocName': APP.doctor.name,
+    'aDocQual': APP.doctor.qual,
+    'aDocSpec': APP.doctor.spec,
+    'aDocTiming': APP.doctor.timing,
+    'aDocPhoto': APP.doctor.photo || ''
+  };
+  for (const [id, val] of Object.entries(fields)) {
+    const el = document.getElementById(id);
+    if (el) el.value = val || '';
+  }
+  // Sync dark toggle
+  const dt = document.getElementById('darkToggle');
+  if (dt) dt.checked = document.body.classList.contains('dark');
+  renderAdminServices();
+  renderAdminMedicines();
+  renderAdminAppts();
+}
+
+function renderAdminServices() {
+  const list = document.getElementById('adminSvcList');
+  if (!list) return;
+  const svcs = APP.services || [];
+  if (!svcs.length) {
+    list.innerHTML = '<div class="empty"><i class="fa-solid fa-list-check"></i><p>No services added yet</p></div>';
+    return;
+  }
+  list.innerHTML = svcs.map((s, i) => `
+    <div class="alist-item">
+      <div class="item-icon"><i class="fa-solid ${esc(s.icon)}"></i></div>
+      <div class="item-name">${esc(s.name)}</div>
+      <button class="btn btn-danger btn-xs" onclick="removeSvc(${i})"><i class="fa-solid fa-trash"></i></button>
+    </div>
+  `).join('');
+}
+
+function renderAdminMedicines() {
+  const list = document.getElementById('adminMedList');
+  if (!list) return;
+  const meds = APP.medicines || [];
+  if (!meds.length) {
+    list.innerHTML = '<div class="empty"><i class="fa-solid fa-pills"></i><p>No medicines added yet</p></div>';
+    return;
+  }
+  list.innerHTML = meds.map((m, i) => `
+    <div class="alist-item">
+      <div class="item-icon"><i class="fa-solid fa-capsules"></i></div>
+      <div class="item-name">${esc(m.name)}</div>
+      <span class="item-badge">₹${esc(String(m.price))}</span>
+      <button class="btn btn-danger btn-xs" onclick="removeMed(${i})"><i class="fa-solid fa-trash"></i></button>
+    </div>
+  `).join('');
+}
+
+function renderAdminAppts() {
+  const list = document.getElementById('adminApptList');
+  const badge = document.getElementById('apptBadge');
+  if (!list) return;
+  const appts = loadAppts();
+  if (badge) badge.textContent = appts.length + ' total';
+  if (!appts.length) {
+    list.innerHTML = '<div class="empty"><i class="fa-solid fa-calendar-xmark"></i><p>No appointments booked yet</p></div>';
+    return;
+  }
+  list.innerHTML = appts.slice().reverse().map(a => `
+    <div class="appt-card">
+      <div class="appt-name">
+        ${esc(a.name)}
+        <span class="badge badge-blue">${esc(a.gender)}, ${esc(String(a.age))}y</span>
+      </div>
+      <div class="appt-meta">
+        <span><i class="fa-solid fa-phone"></i> ${esc(a.phone || 'N/A')}</span>
+        <span><i class="fa-solid fa-calendar"></i> ${esc(a.date)}</span>
+        <span><i class="fa-solid fa-clock"></i> ${esc(a.time)}</span>
+      </div>
+      <div class="appt-problem"><strong>Problem:</strong> ${esc(a.problem)}</div>
+      <div class="appt-footer">
+        <span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Received</span>
+        <button class="btn btn-danger btn-xs" onclick="deleteAppt(${a.id})"><i class="fa-solid fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// ADMIN SAVE ACTIONS
+// ============================================================
+function saveClinicInfo() {
+  APP.clinicName = val('aClinicName');
+  APP.tagline = val('aTagline');
+  APP.logoUrl = val('aLogoUrl');
+  APP.phone = val('aPhone');
+  APP.whatsapp = val('aWhatsapp');
+  APP.email = val('aEmail');
+  APP.address = val('aAddress');
+  APP.mapUrl = val('aMapUrl');
+  saveData(APP);
+  renderAll();
+  showToast('Clinic info saved ✓', 'success');
+}
+
+function saveDoctor() {
+  APP.doctor.name = val('aDocName');
+  APP.doctor.qual = val('aDocQual');
+  APP.doctor.spec = val('aDocSpec');
+  APP.doctor.timing = val('aDocTiming');
+  APP.doctor.photo = val('aDocPhoto');
+  saveData(APP);
+  renderDoctor();
+  showToast('Doctor info saved ✓', 'success');
+}
+
+function addService() {
+  const name = val('svcName');
+  const icon = val('svcIcon') || 'fa-plus';
+  if (!name) { showToast('Enter service name', 'error'); return; }
+  const iconClass = icon.startsWith('fa-') ? icon : 'fa-' + icon;
+  APP.services = APP.services || [];
+  APP.services.push({ name, icon: iconClass });
+  saveData(APP);
+  renderServices();
+  renderAdminServices();
+  closeOverlay('addServiceOverlay');
+  document.getElementById('svcName').value = '';
+  document.getElementById('svcIcon').value = '';
+  showToast('Service added ✓', 'success');
+}
+
+function removeSvc(i) {
+  if (!confirm('Remove this service?')) return;
+  APP.services.splice(i, 1);
+  saveData(APP);
+  renderServices();
+  renderAdminServices();
+  showToast('Service removed');
+}
+
+function addMedicine() {
+  const name = val('mName');
+  const price = val('mPrice');
+  if (!name || !price) { showToast('Name and price are required', 'error'); return; }
+  APP.medicines = APP.medicines || [];
+  APP.medicines.push({
+    name, price,
+    descEn: val('mDescEn'),
+    descHi: val('mDescHi'),
+    img: val('mImg')
+  });
+  saveData(APP);
+  renderMedicines();
+  renderAdminMedicines();
+  updateStats();
+  closeOverlay('addMedOverlay');
+  ['mName','mPrice','mDescEn','mDescHi','mImg'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  showToast('Medicine added ✓', 'success');
+}
+
+function removeMed(i) {
+  if (!confirm('Remove this medicine?')) return;
+  APP.medicines.splice(i, 1);
+  saveData(APP);
+  renderMedicines();
+  renderAdminMedicines();
+  updateStats();
+  showToast('Medicine removed');
+}
+
+function deleteAppt(id) {
+  if (!confirm('Delete this appointment?')) return;
+  const appts = loadAppts().filter(a => a.id !== id);
+  saveAppts(appts);
+  renderAdminAppts();
+  updateStats();
+  showToast('Appointment deleted');
+}
+
+function changeCode() {
+  const nc = val('newCode');
+  const cc = val('confCode');
+  if (nc.length < 6) { showToast('Code must be at least 6 characters', 'error'); return; }
+  if (nc !== cc) { showToast('Codes do not match!', 'error'); return; }
+  APP.adminCode = nc;
+  saveData(APP);
+  document.getElementById('newCode').value = '';
+  document.getElementById('confCode').value = '';
+  showToast('Admin code updated ✓', 'success');
+}
+
+function exportData() {
+  const payload = { clinicData: loadData(), appointments: loadAppts(), exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'clinic-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Data exported ✓', 'success');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (d.clinicData) saveData(d.clinicData);
+      if (d.appointments) saveAppts(d.appointments);
+      APP = loadData();
+      renderAll();
+      loadAdminPanel();
+      showToast('Data imported ✓', 'success');
+    } catch (err) {
+      showToast('Invalid JSON file!', 'error');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetAll() {
+  if (!confirm('⚠️ This will DELETE ALL data permanently. Are you sure?')) return;
+  if (!confirm('This is irreversible. Confirm RESET?')) return;
+  ['clinicData_v2', 'clinicAppts', 'clinicUser', 'darkMode'].forEach(k => localStorage.removeItem(k));
+  showToast('App reset. Reloading...', 'error');
+  setTimeout(() => location.reload(), 1500);
+}
+
+// ============================================================
+// ADMIN TABS
+// ============================================================
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.atab-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('atab-' + tab);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleDark() {
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('darkMode', isDark ? '1' : '0');
+  document.getElementById('darkIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  const dt = document.getElementById('darkToggle');
+  if (dt) dt.checked = isDark;
+  showToast(isDark ? 'Dark mode on 🌙' : 'Light mode on ☀️', 'info');
+}
+
+function toggleDarkFromSettings(checkbox) {
+  const isDark = checkbox.checked;
+  if (isDark) document.body.classList.add('dark');
+  else document.body.classList.remove('dark');
+  localStorage.setItem('darkMode', isDark ? '1' : '0');
+  document.getElementById('darkIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  showToast(isDark ? 'Dark mode on 🌙' : 'Light mode on ☀️', 'info');
+}
+
+// ============================================================
+// MODAL HELPERS
+// ============================================================
+function openOverlay(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('show');
+}
+function closeOverlay(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+// Close on backdrop click
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('overlay')) {
+    const id = e.target.id;
+    if (id !== 'welcomeOverlay') closeOverlay(id);
+  }
+});
+// Close on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.overlay.show').forEach(o => {
+      if (o.id !== 'welcomeOverlay') o.classList.remove('show');
+    });
+  }
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer = null;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  clearTimeout(toastTimer);
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ============================================================
+// UTILITY
+// ============================================================
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function esc(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+</script>
+</body>
+</html>
